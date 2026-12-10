@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import math
 
 def create_embedding_layer(vocab_size: int, d_model: int) -> nn.Embedding:
     """
@@ -11,4 +12,4 @@ def embed_tokens(embedding: nn.Embedding, tokens: torch.Tensor, d_model: int) ->
     """
     Returns scaled token embeddings.
     """
-    return embedding(tokens) * (d_model ** 0.5)
+    return embedding(tokens) * math.sqrt(d_model)
