@@ -1,0 +1,20 @@
+import torch
+import torch.nn as nn
+
+class Dropout(nn.Module):
+    def __init__(self, p: float = 0.5):
+        super().__init__()
+        self.p = p
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Returns a float32 tensor with the same shape as x.
+        """
+        if not self.training or self.p == 0 :
+            return x 
+        if self.p == 1.0 :
+            return torch.zeros_like(x)
+        
+        keep_prob = 1.0 - self.p
+        mask = torch.bernoulli(torch.full_like(x, keep_prob, dtype=torch.float32))
+        return ( x * mask )/keep_prob
